@@ -1,0 +1,69 @@
+{
+  "name": "forge-context",
+  "displayName": "Forge Context Manager",
+  "description": "Intelligent context manager that minimizes token usage for agentic coding tools",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "forge",
+          "title": "Forge",
+          "icon": "$(flame)"
+        }
+      ]
+    },
+    "views": {
+      "forge": [
+        {
+          "id": "forge-context-view",
+          "name": "Context Files"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "forge.pasteStacktrace",
+        "title": "Forge: Analyze Stack Trace from Clipboard"
+      },
+      {
+        "command": "forge.analyzeLogFile",
+        "title": "Forge: Analyze Log File"
+      },
+      {
+        "command": "forge.refreshSidebar",
+        "title": "Forge: Refresh Context View",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "forge.refreshSidebar",
+          "when": "view == forge-context-view",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}

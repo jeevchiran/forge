@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "forge": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "forge", "${workspaceFolder}"]
+    }
+  }
+}
